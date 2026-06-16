@@ -1,5 +1,5 @@
 # Smart Health Insurance Claim Processing & Fraud Detection System
-## BS Software Engineering Final Year Project
+## BS CYBER SECURITY Operating System Project
 
 ---
 
