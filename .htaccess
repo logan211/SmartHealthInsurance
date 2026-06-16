@@ -1,0 +1,15 @@
+Options -Indexes
+Options -MultiViews
+
+# Entry point
+DirectoryIndex index.php
+
+# Block sensitive files
+<FilesMatch "\.(sql|env|log|json)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>

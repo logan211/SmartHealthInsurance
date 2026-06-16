@@ -1,0 +1,11 @@
+# Block direct execution of PHP files in uploads directory
+<FilesMatch "\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow only image and PDF access
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf)$">
+    Order Deny,Allow
+    Allow from all
+</FilesMatch>

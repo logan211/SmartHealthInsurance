@@ -1,0 +1,272 @@
+/* =============================================================
+   assets/css/style.css – SmartHealth Insurance System
+   Theme: Clinical Blue-Teal with sharp medical precision
+   ============================================================= */
+
+/* ── Custom Properties ─────────────────────────────────────── */
+:root {
+  --shi-primary:   #0a6ebd;
+  --shi-primary-d: #084f8c;
+  --shi-teal:      #00a99d;
+  --shi-teal-d:    #00857a;
+  --shi-bg:        #f0f4f8;
+  --shi-sidebar-w: 240px;
+  --shi-navbar-h:  60px;
+  --shi-card-r:    12px;
+  --shi-shadow:    0 2px 12px rgba(10,110,189,.10);
+  --shi-sidebar-bg:#0d1b2a;
+  --shi-sidebar-txt:#b8cfe4;
+  --shi-sidebar-act:#0a6ebd;
+  --shi-risk-low:  #198754;
+  --shi-risk-med:  #fd7e14;
+  --shi-risk-hi:   #dc3545;
+  --shi-font:      'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset / Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--shi-font);
+  background: var(--shi-bg);
+  color: #1a2535;
+  min-height: 100vh;
+}
+
+/* ── Navbar ────────────────────────────────────────────────── */
+.shi-navbar {
+  background: linear-gradient(135deg, var(--shi-primary-d) 0%, var(--shi-primary) 60%, var(--shi-teal) 100%);
+  height: var(--shi-navbar-h);
+  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  z-index: 1050;
+}
+
+/* ── Wrapper ───────────────────────────────────────────────── */
+.shi-wrapper {
+  display: flex;
+  padding-top: var(--shi-navbar-h);
+  min-height: 100vh;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────── */
+.shi-sidebar {
+  width: var(--shi-sidebar-w);
+  min-height: calc(100vh - var(--shi-navbar-h));
+  background: var(--shi-sidebar-bg);
+  position: fixed;
+  top: var(--shi-navbar-h);
+  left: 0;
+  overflow-y: auto;
+  z-index: 1040;
+  padding: 1rem 0 2rem;
+  transition: width .25s;
+}
+
+.shi-sidebar-brand {
+  display: flex;
+  align-items: center;
+  padding: .5rem 1.25rem 1rem;
+  font-size: .85rem;
+  font-weight: 700;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  margin-bottom: .5rem;
+}
+
+.shi-sidebar-nav { display: flex; flex-direction: column; gap: .1rem; padding: 0 .75rem; }
+
+.shi-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .65rem 1rem;
+  color: var(--shi-sidebar-txt);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: background .15s, color .15s;
+}
+.shi-sidebar-link i { font-size: 1rem; flex-shrink: 0; }
+.shi-sidebar-link:hover  { background: rgba(255,255,255,.07); color: #fff; }
+.shi-sidebar-link.active { background: var(--shi-sidebar-act); color: #fff; }
+.shi-sidebar-divider { border-color: rgba(255,255,255,.1); margin: .75rem 0; }
+
+/* ── Main Content ──────────────────────────────────────────── */
+.shi-main {
+  margin-left: var(--shi-sidebar-w);
+  flex: 1;
+  padding: 1.75rem 1.75rem 2.5rem;
+  min-width: 0;
+}
+
+/* ── Page Header ───────────────────────────────────────────── */
+.shi-page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #dde4ef;
+}
+.shi-page-header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--shi-primary-d);
+  margin: 0;
+}
+.shi-page-header .breadcrumb { margin: 0; font-size: .8rem; }
+
+/* ── Stat Cards ────────────────────────────────────────────── */
+.shi-stat-card {
+  background: #fff;
+  border-radius: var(--shi-card-r);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shi-shadow);
+  border-left: 5px solid var(--shi-primary);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform .15s, box-shadow .15s;
+}
+.shi-stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(10,110,189,.15); }
+.shi-stat-card.teal   { border-left-color: var(--shi-teal); }
+.shi-stat-card.success{ border-left-color: #198754; }
+.shi-stat-card.danger { border-left-color: #dc3545; }
+.shi-stat-card.warning{ border-left-color: #fd7e14; }
+.shi-stat-card.info   { border-left-color: #0dcaf0; }
+
+.shi-stat-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.shi-stat-icon.blue    { background: #e8f0fb; color: var(--shi-primary); }
+.shi-stat-icon.teal    { background: #e0f5f4; color: var(--shi-teal); }
+.shi-stat-icon.green   { background: #e6f4ee; color: #198754; }
+.shi-stat-icon.red     { background: #fce8e9; color: #dc3545; }
+.shi-stat-icon.orange  { background: #fef0e4; color: #fd7e14; }
+.shi-stat-icon.cyan    { background: #e0f8fc; color: #0dcaf0; }
+
+.shi-stat-value { font-size: 1.8rem; font-weight: 800; line-height: 1; }
+.shi-stat-label { font-size: .8rem; color: #6c7a8d; font-weight: 500; margin-top: .15rem; }
+
+/* ── Cards ─────────────────────────────────────────────────── */
+.shi-card {
+  background: #fff;
+  border-radius: var(--shi-card-r);
+  box-shadow: var(--shi-shadow);
+  overflow: hidden;
+}
+.shi-card-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #edf0f5;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.shi-card-header h5 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--shi-primary-d); }
+.shi-card-body { padding: 1.5rem; }
+
+/* ── Tables ────────────────────────────────────────────────── */
+.shi-table { font-size: .875rem; }
+.shi-table thead th {
+  background: var(--shi-primary);
+  color: #fff;
+  font-weight: 600;
+  border: none;
+  padding: .75rem 1rem;
+  white-space: nowrap;
+}
+.shi-table tbody tr:hover { background: #f5f8ff; }
+.shi-table td { padding: .7rem 1rem; vertical-align: middle; border-color: #edf0f5; }
+
+/* ── Forms ─────────────────────────────────────────────────── */
+.shi-form-label { font-size: .875rem; font-weight: 600; color: #374151; }
+.form-control:focus, .form-select:focus {
+  border-color: var(--shi-primary);
+  box-shadow: 0 0 0 3px rgba(10,110,189,.15);
+}
+
+/* ── Risk Badges ───────────────────────────────────────────── */
+.badge-risk-low    { background: #e6f4ee; color: var(--shi-risk-low); border: 1px solid #a3cfbb; }
+.badge-risk-medium { background: #fef0e4; color: var(--shi-risk-med); border: 1px solid #f5c6a0; }
+.badge-risk-high   { background: #fce8e9; color: var(--shi-risk-hi);  border: 1px solid #f5b8bb; }
+
+/* ── Status Badges ─────────────────────────────────────────── */
+.badge-status-submitted    { background: #e8f0fb; color: var(--shi-primary); }
+.badge-status-under_review { background: #fff3cd; color: #856404; }
+.badge-status-approved     { background: #d1e7dd; color: #0a3622; }
+.badge-status-rejected     { background: #f8d7da; color: #58151c; }
+.badge-status-info_requested { background: #d1ecf1; color: #0c5460; }
+
+/* ── Fraud Score Bar ───────────────────────────────────────── */
+.fraud-score-bar { height: 10px; border-radius: 5px; overflow: hidden; background: #e9ecef; }
+.fraud-score-fill { height: 100%; border-radius: 5px; transition: width .5s ease; }
+
+/* ── Avatar ────────────────────────────────────────────────── */
+.avatar-sm {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--shi-teal);
+  color: #fff; font-weight: 700; font-size: .85rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── Login Page ────────────────────────────────────────────── */
+.shi-login-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--shi-primary-d) 0%, var(--shi-teal) 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.shi-login-card {
+  width: 100%; max-width: 420px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  overflow: hidden;
+}
+.shi-login-header {
+  background: linear-gradient(135deg, var(--shi-primary) 0%, var(--shi-teal) 100%);
+  padding: 2rem 2rem 1.5rem;
+  text-align: center; color: #fff;
+}
+.shi-login-header .logo-icon { font-size: 3rem; }
+.shi-login-header h2 { font-size: 1.3rem; font-weight: 700; margin: .5rem 0 .25rem; }
+.shi-login-header p  { font-size: .8rem; opacity: .85; margin: 0; }
+.shi-login-body { padding: 2rem; }
+
+/* ── Chart Containers ──────────────────────────────────────── */
+.shi-chart-wrapper { position: relative; height: 280px; }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .shi-sidebar { width: 0; overflow: hidden; }
+  .shi-main    { margin-left: 0; padding: 1rem; }
+  .shi-wrapper { padding-top: var(--shi-navbar-h); }
+}
+
+/* ── Utilities ─────────────────────────────────────────────── */
+.text-primary-d { color: var(--shi-primary-d) !important; }
+.bg-primary-shi { background: var(--shi-primary) !important; }
+.bg-teal        { background: var(--shi-teal) !important; }
+.rounded-shi    { border-radius: var(--shi-card-r); }
+.shi-divider    { border: none; border-top: 2px solid #edf0f5; margin: 1.5rem 0; }
+
+/* Search box */
+.shi-search { max-width: 280px; }
+.shi-search .form-control { border-radius: 20px 0 0 20px; }
+.shi-search .btn          { border-radius: 0 20px 20px 0; }
+
+/* Document upload zone */
+.upload-zone {
+  border: 2px dashed #aab8cc;
+  border-radius: 10px;
+  padding: 2rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color: var(--shi-primary);
+  background: #f0f4fb;
+}
